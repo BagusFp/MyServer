@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Status VPS colorful: CPU, RAM, disk, dan backup berikutnya</string>
+    <string name="widget_quick_description">Aksi cepat: buka Server, AI Chat, File, atau Terminal</string>
+    <string name="widget_mood_description">Status server MyServer</string>
+    <string name="appwidget_label_status">MyServer · Status</string>
+    <string name="appwidget_label_quick">MyServer · Aksi Cepat</string>
+    <string name="appwidget_label_mood">MyServer · Mood</string>
+</resources>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="xterm.min.css" />
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #0b100d; overflow: hidden; }
+    #term { height: 100%; width: 100%; padding: 4px 2px; box-sizing: border-box; }
+    .xterm { height: 100%; }
+    /* Pilihan teks dibuat jelas supaya tombol salin terasa berguna. */
+    .xterm .xterm-selection div { background: rgba(240, 138, 60, 0.38) !important; }
+  </style>
+</head>
+<body>
+  <div id="term"></div>
+  <script src="xterm.min.js"></script>
+  <script>
+    const term = new Terminal({
+      cursorBlink: true,
+      fontFamily: 'monospace',
+      fontSize: 12,
+      lineHeight: 1.25,
+      scrollback: 5000,
+      theme: {
+        background: '#0b100d', foreground: '#d6e9d8', cursor: '#f68d43',
+        black: '#0b100d', red: '#ff6b6b', green: '#8fe388', yellow: '#ffd84d',
+        blue: '#7fb3ff', magenta: '#d5a6ff', cyan: '#6fe3e3', white: '#f2f2f2',
+      },
+    });
+    term.open(document.getElementById('term'));
+
+    function toBytes(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+    function encode(text) {
+      const bytes = new TextEncoder().encode(text);
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    // xterm butuh ukuran kolom/baris eksplisit. Tanpa fit addon, hitung
+    // perkiraan lebar sel dari font monospace supaya terminal mengisi layar.
+    function fit() {
+      const el = document.getElementById('term');
+      const width = el.clientWidth;
+      const height = el.clientHeight;
+      if (width <= 0 || height <= 0) return;
+      const fontSize = term.options.fontSize || 12;
+      const cellWidth = fontSize * 0.62;
+      const cellHeight = fontSize * 1.42;
+      const cols = Math.max(20, Math.floor(width / cellWidth));
+      const rows = Math.max(6, Math.floor(height / cellHeight));
+      if (cols !== term.cols || rows !== term.rows) term.resize(cols, rows);
+    }
+
+    window.termWrite = function (b64) { term.write(toBytes(b64)); };
+    window.termClear = function () { term.clear(); };
+    window.termSelection = function () { return term.getSelection() || ''; };
+    window.termSetFontSize = function (size) {
+      const value = Math.min(24, Math.max(9, Number(size) || 12));
+      term.options.fontSize = value;
+      fit();
+      return value;
+    };
+    window.termFit = function () { fit(); };
+
+    term.onData(function (data) { Flutter.postMessage('D:' + encode(data)); });
+    term.onSelectionChange(function () {
+      const selected = term.getSelection();
+      if (selected) Flutter.postMessage('S:' + encode(selected));
+    });
+    term.onResize(function () {
+      Flutter.postMessage('R:' + term.cols + 'x' + term.rows);
+    });
+    window.addEventListener('resize', fit);
+    fit();
+    setTimeout(fit, 120);
+    setTimeout(fit, 400);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.log
+
+# Signing & secrets (JANGAN pernah di-commit)
+android/key.properties
+android/app/*.jks
+*.jks
+*.keystore
+.env
+.env.*
+google-services.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Generated caches
+**/.cache/
+**/__pycache__/

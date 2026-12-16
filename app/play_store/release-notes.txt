@@ -1,0 +1,154 @@
+1.9.1 (31)
+- Eksperimen kantor 3D Claw3D dihapus; tab AI kembali langsung membuka chatbot.
+- Tombol Install OpenCode tetap ada di Setelan → Control Panel untuk pemasangan chatbot otomatis di VPS.
+
+1.9.0 (30)
+- AI Ops Room: visualisasi agen OpenCode (2.5D isometrik) yang mengikuti fase AI; render di device, eksekusi di VPS.
+- Tombol Install OpenCode di Setelan → Control Panel: pasang otomatis di VPS, jalankan serve, verifikasi model, catat audit.
+
+1.8.4 (29)
+- Hilangkan button aksi cepat di dock; rapikan dock + tombol.
+
+1.8.3 (28)
+- Hilangkan grup "Layanan & web app" + "Web app" di Setelan.
+- Preset Firewall berwarna + teks tampil.
+- confirmRisk app-wide 100% (showDialog<bool>=0); snack app-wide 100%.
+
+1.8.2 (27)
+- snack app-wide 100%; confirmRisk app-wide (konfirmasi berisiko + kustom konten); skeleton + a11y.
+
+1.8.1 (26)
+- Sweep app-wide: snackbar konsisten (snack), confirmRisk untuk dialog berisiko, skeleton, a11y/responsif.
+
+1.8.0 (25)
+- Skeleton loader (shimmer) untuk loading lebih nyaman.
+- Konfirmasi konsisten untuk aksi berisiko + pengaman SSH (tidak kunci port 22).
+- Haptic + snackbar konsisten; aksesibilitas (Semantics) + responsif (Wrap).
+- Firewall: preset aman (SSH-only, Web, Web+SMTP), reset aman tetap buka SSH, filter & hitung aturan.
+
+1.7.2 (24)
+- Perbaikan layout tombol Firewall "Nonaktifkan" yang terpotong di panel keamanan; tombol kini wrap otomatis.
+- Perbaikan teks versi di Setelan tidak lagi hardcoded; mengikuti pubspec.yaml + build number. 
+
+1.7.1 (23)
+- Firewall UI: panel keamanan kini bisa atur firewall via SSH (UFW): lihat status, daftar aturan, izinkan/tolak port, aktifkan/nonaktifkan, reset.
+
+1.7.0 (22)
+- SSH Key login di halaman login dibetulkan: pakai key Ed25519, password opsional, validasi key ada, audit log login.
+- Permission/role mengikuti SSH user/root: tampil di Control Panel (root/sudo/canSudo/docker), dan role dideteksi dari server.
+- Rate limit: PIN lockout bertahap + impor konfigurasi lockout; salt acak kriptografis.
+- Control Panel (diperkaya di Setelan): permission, SSH key, PIN, rate limit, audit, update.
+- Audit log lokal tersedia.
+- Bug update: notifikasi update selalu muncul diperbaiki; versi app dibaca runtime (package_info), teks versi Tentang tidak hardcoded.
+
+1.6.4 (17)
+- File manager: folder awal kini mengikuti home directory user SSH, bukan /root. Login sebagai user biasa tidak lagi menampilkan "SftpStatusError: No such file (code 2)".
+- File manager: pesan error lebih jelas saat folder tidak ditemukan, izin ditolak, atau server menolak sesi SSH baru.
+- Tema baru: pilih palet warna dari pengaturan (Saku, Samudra, Hutan, Senja, Lavender, Tengah malam). Tema berlaku untuk mode terang dan gelap, termasuk latar, kartu, input, dialog, dan gradasi hero.
+
+1.6.3 (16)
+- Bubble AI Assistant kini menampilkan tahap kerja secara langsung seperti ChatGPT/Claude: Berpikir, Mengunggah, Membaca, Menulis, Membangun, atau Menjalankan, lengkap dengan durasi berjalan dalam detik.
+- Tahap berubah otomatis mengikuti aktivitas OpenCode (membaca file, menjalankan tool, menulis jawaban), jadi proses yang sedang dikerjakan selalu terlihat.
+- Indikator lama yang hanya berupa spinner diganti pil status beranimasi dengan ikon dan timer.
+
+1.6.2 (15)
+- Panel keamanan dan VPS Doctor tidak lagi gagal dengan pesan "SSHChannel OpenError(2: open failed)". Aplikasi sekarang membatasi jumlah sesi SSH bersamaan dan mencoba ulang otomatis, jadi panel tetap terbuka walau ada terminal atau log live lain yang berjalan.
+- Pesan error SSH kini lebih jelas: kalau server menolak sesi baru, pengguna diminta menutup terminal/log live lain lalu memeriksa ulang.
+
+1.6.1 (14)
+- Terminal: deretan perintah cepat di atas layar (htop, top, uptime, df -h, free -h, ss, journalctl) kini punya latar, border, dan warna teks eksplisit sehingga labelnya terbaca di tema terang maupun gelap.
+- Terminal: tinggi baris perintah cepat ditambah agar label tidak terpotong dan area sentuh lebih nyaman.
+
+1.6.0 (13)
+- Background monitoring & alert: configurable check interval (1–60 min), CPU/disk/memory thresholds, SSL alert toggle, and a test notification, all powered by the existing foreground service.
+- SFTP transfer queue: uploads and downloads run through one sequential queue with live progress, pause, resume with resume-from-offset, retry, cancel, and a dedicated queue screen.
+- Archive manager: inspect archive contents, extract .zip/.tar/.tar.gz/.tar.bz2/.tar.xz/.7z/.gz in place, and compress selected files to TAR.GZ or ZIP.
+- VPS Doctor: one-tap health report covering load, memory, swap, disk and inode usage, failed services, pending updates, reboot flag, unhealthy containers, NTP, OOM and journal errors, with a 0–100 score.
+- SSL & domain monitor: per-domain certificate expiry, HTTP status, redirect target, HSTS and issuer, stored per server and checked automatically in the background.
+- Security panel: firewall and fail2ban status, SSH root/password policy, failed logins in 24 hours, last logins, open ports, pending updates and a risk score.
+- Docker deeper: edit and validate compose YAML on the server, plus browse, edit, create and delete files inside a running container.
+- Local audit log: destructive and risky actions (service changes, container removal, compose down, process kill, file delete, archive operations, compose/container edits, reboot, backup) are recorded locally with filters, copy and clear.
+- File manager now reuses one shared SFTP client with the transfer queue and adds archive actions in the item and batch menus.
+
+1.5.1 (12)
+- Terminal: extra-key buttons now have stronger contrast, larger hit areas, and readable labels in both light and dark mode.
+- Terminal: disabled keys stay visible while the shell is connecting instead of fading out.
+
+1.5.0 (11)
+- Server Tools hub: log viewer (systemd/custom file, level filter, search, live tail, export), Docker panel (containers, images, compose, stats, shell), and process manager (sort, search, safe kill).
+- SFTP upgrades: remote text editor with conflict detection, chown, create folder/file, and batch copy/move/download.
+- Terminal upgrades: extra keys, remembered font size, copy selection, paste, clear, reconnect, and one-tap tmux sessions.
+- Quick Settings tile with server status and one-tap access to Server Tools, plus an Add tile button on Android 13+.
+- AI Copilot improvements: risk-labelled command cards, approval before execution, copy command, quick prompts, and streaming with stop.
+- Modern UI refresh: softer cards, gradients, larger radii, new typography, floating dock, and a Server Tools card on the dashboard.
+
+1.4.5 (10)
+- Deleting a file inside the trash folder now permanently removes it instead of moving it back into the trash with a new name.
+- Added an Empty trash button and a clear warning when browsing the trash folder.
+- Added File properties: type, path, size, permissions, UID/GID, modified and accessed times from SFTP metadata.
+- Delete confirmation now clearly distinguishes "move to trash" from "delete permanently".
+
+1.4.4 (9)
+- AI Command Copilot proposes SSH commands with risk labels. Commands run only after confirmation, and catastrophic commands are blocked.
+- Selectable AI effort: Low, Medium, or High, saved per conversation.
+- Per-server AI context notes, accessible from Settings and the AI chat banner.
+- Dark-mode contrast fixes for AI chat Markdown, code blocks, tables, bubbles, and icons.
+- New launcher icon and app label: Server Saku (with a space).
+
+1.4.3 (8)
+- Document analysis is now reliable: PDF/Office files are extracted to text on the VPS before being sent to the AI, with a 15-minute wait window and a visible reading indicator.
+- Colorful neobrutalist widgets using three static cat images.
+- Two new widgets: Quick Actions (Server, AI Chat, Files, Terminal) and Cat Companion (image changes with server status). Widget buttons deep-link to the right screen.
+
+1.4.2 (7)
+- Output previews are now attached directly to the AI reply message.
+- More reliable Download/Server Saku folder creation: legacy storage on Android 10, MediaStore on Android 11+.
+- Added a manual "AI output folder" button in Settings and AI chat to check/create the folder.
+
+1.4.1 (6)
+- AI output files (images, video, PDF, text/code, Office docs) now preview inline in the chat bubble.
+- Outputs are saved automatically to the Download/Server Saku folder, visible in the device file manager.
+- Video and PDF previews use first-frame/first-page thumbnails.
+- Open files with other apps via FileProvider; re-save with the download button.
+
+1.4.0 (5)
+- AI: model health banner with Retry / Restart OpenCode.
+- AI: per-message copy, read aloud, regenerate, edit & resend, delete.
+- AI: export chat to Markdown, search history, token estimate bar.
+- AI: Markdown tables, labelled code blocks with copy, reply timing, image previews.
+- AI: reply presets (Default, Sysadmin, Short, Step-by-step).
+- Settings: grouped searchable screen plus Notifications, Widget, PIN, Server and Diagnostics pages.
+- Configurable daily backup time (default 02:30) shown in the widget.
+- Splash mascot no longer clipped; clearer progress bar.
+- Update checker now reports up-to-date correctly and opens GitHub Releases.
+
+1.3.0 (4)
+- New splash artwork with bottom progress bar and a running cat.
+- PIN app lock, GitHub Releases update checker.
+- Widget: stale-data indicator and server selection.
+- AI: markdown rendering, copy button and a working Stop action.
+- File manager: trash with Undo and multi-select delete.
+
+1.2.0 (3)
+- Neobrutal dock with 5 destinations, quick actions and a dedicated settings button.
+- New mascot artwork, launcher icon and full-screen splash.
+- Redesigned saved-server cards on the login screen.
+- Home widget with server status and backup countdown.
+- AI streaming with saved sessions, file attachments and output preview.
+- SFTP file manager: search, preview, rename, chmod, upload and delete.
+- Multi-server dashboard with health history and groups.
+- Indonesian/English UI and encrypted config export/import.
+
+1.6.5 (18)
+- Bubble AI Assistant kini bisa diklik untuk membuka **Log proses**: daftar fase berturut-turut (Berpikir, Mengunggah, Membaca, Menulis, Membangun, Menjalankan) berisi detail tool/perintah/teks yang sedang diproses, live-otomatis.
+- Fitur **swipe back dua kali untuk keluar aplikasi**; sekali saja lalu muncul notif "tekan kembali sekali lagi untuk keluar aplikasi".
+
+1.6.6 (19)
+- Chatbot AI: chip quick prompt cepat (disk, nginx, security, docker) kini memakai latar, border, dan warna teks eksplisit agar labelnya terbaca jelas di tema terang maupun gelap.
+
+1.6.7 (20)
+- Bubble AI Assistant kini selalu tampil (atau ikon fase-nya bisa diklik) saat ada fase proses, sehingga fase yang sedang dikerjakan bisa dibuka kembali dari proses ke proses.
+
+1.6.8 (21)
+- Bubble AI Assistant tidak lagi menampilkan indikator menulis/fase lama setelah proses selesai; fase hanya aktif saat AI benar-benar berjalan.
+- Iklik fase pada log proses tetap berfungsi untuk Berpikir, Membaca, Menulis, Membangun, dan Menjalankan.
